@@ -1,0 +1,17 @@
+{
+  "$schema": "./source/packages/coding-agent/schemas/models.schema.json",
+  "providers": {
+    "openai-compatible": {
+      "name": "OpenAI Compatible",
+      "baseUrl": "https://api.example.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$OPENAI_API_KEY",
+      "models": [
+        {
+          "id": "example-chat-model",
+          "name": "Example Chat Model"
+        }
+      ]
+    }
+  }
+}

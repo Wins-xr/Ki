@@ -1,0 +1,15 @@
+{
+  "name": "ki-workstation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ki - standalone lightweight coding and contract-prompt agent",
+  "scripts": {
+    "build": "npm --prefix source run build:offline",
+    "check": "npm --prefix source run check",
+    "test:features": "node --test bin/ki-launcher.test.cjs",
+    "start": "node bin/ki-launcher.js"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

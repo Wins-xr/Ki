@@ -1,0 +1,46 @@
+{
+	"name": "@ki/ki-mcp",
+	"version": "1.0.0",
+	"description": "Standalone Model Context Protocol client for ki and other applications",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./config-schema": {
+			"source": "./src/config-schema.ts",
+			"types": "./dist/config-schema.d.ts",
+			"import": "./dist/config-schema.js"
+		}
+	},
+	"sideEffects": false,
+	"files": [
+		"dist",
+		"THIRD_PARTY_NOTICES"
+	],
+	"scripts": {
+		"clean": "node ../../scripts/package-files.mjs clean dist",
+		"build": "tsc -p tsconfig.build.json",
+		"prepublishOnly": "npm run clean && npm run build"
+	},
+	"keywords": [
+		"mcp",
+		"model-context-protocol",
+		"client"
+	],
+	"license": "MIT",
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"dependencies": {
+		"@ki/ki-schema": "1.0.0",
+		"cross-spawn": "7.1.2"
+	},
+	"devDependencies": {
+		"@types/cross-spawn": "6.0.6"
+	}
+}

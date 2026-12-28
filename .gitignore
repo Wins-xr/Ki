@@ -1,0 +1,25 @@
+# Machine-local secrets & host overrides
+config/*.env
+auth.json
+models.json
+protocols.json
+extensions/mcp/servers.json
+
+# Runtime state & caches (rewritten while Ki runs)
+sessions/
+temp/
+tmp/
+cache/
+home/
+models-store.json
+settings.json
+trust.json
+crashes.json
+install/current-version
+install/staging/
+install/managed-install.json
+**/__pycache__/
+*.bak-*
+*.log
+node_modules/
+source/node_modules/

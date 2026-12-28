@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ki:schemas:protocols.schema.json",
+  "$comment": "Standalone protocols.json; keep in sync with ProtocolSpecSchema in core/model-config.ts.",
+  "type": "object",
+  "required": [
+    "protocols"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "protocols": {
+      "type": "object",
+      "description": "Declarative image and video protocols declared in protocols.json. Each key is an api id that models can reference.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "kind",
+          "url"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Request URL; may contain {{apiKey}}, {{model}}, {{prompt}}, {{size}}, {{duration}}, {{imageUrl}}."
+          },
+          "method": {
+            "type": "string"
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "body": {
+            "description": "JSON request body template; strings may contain {{name}} placeholders."
+          },
+          "imagePath": {
+            "type": "string",
+            "description": "Response path for image values, e.g. \"output.choices[].message.content[].image\"."
+          },
+          "videoPath": {
+            "type": "string",
+            "description": "Response path holding the video URL."
+          },
+          "poll": {
+            "type": "object",
+            "required": [
+              "url",
+              "taskIdPath",
+              "statusPath",
+              "done",
+              "videoPath"
+            ],
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "taskIdPath": {
+                "type": "string"
+              },
+              "statusPath": {
+                "type": "string"
+              },
+              "done": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "failed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "videoPath": {
+                "type": "string"
+              },
+              "intervalMs": {
+                "type": "number"
+              },
+              "timeoutMs": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

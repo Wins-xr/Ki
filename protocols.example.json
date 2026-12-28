@@ -1,0 +1,45 @@
+{
+  "$schema": "./source/packages/coding-agent/schemas/protocols.schema.json",
+  "protocols": {
+    "example-image-api": {
+      "kind": "image",
+      "url": "https://api.example.com/v1/images/generations",
+      "headers": {
+        "Authorization": "Bearer {{apiKey}}"
+      },
+      "body": {
+        "model": "{{model}}",
+        "prompt": "{{prompt}}",
+        "size": "{{size}}",
+        "response_format": "b64_json"
+      },
+      "imagePath": "data[].b64_json"
+    },
+    "example-video-api": {
+      "kind": "video",
+      "url": "https://api.example.com/v1/videos",
+      "headers": {
+        "Authorization": "Bearer {{apiKey}}"
+      },
+      "body": {
+        "model": "{{model}}",
+        "prompt": "{{prompt}}",
+        "seconds": "{{duration}}"
+      },
+      "poll": {
+        "url": "https://api.example.com/v1/videos/{{taskId}}",
+        "taskIdPath": "id",
+        "statusPath": "status",
+        "done": [
+          "completed"
+        ],
+        "failed": [
+          "failed"
+        ],
+        "videoPath": "url",
+        "intervalMs": 5000,
+        "timeoutMs": 900000
+      }
+    }
+  }
+}

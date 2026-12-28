@@ -1,0 +1,4 @@
+{
+  "$schema": "../../source/packages/coding-agent/schemas/mcp.schema.json",
+  "mcpServers": {}
+}

@@ -1,0 +1,68 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"paths": {
+			"@ki/ki-codemode": [
+				"./packages/codemode/src/index.ts"
+			],
+			"@ki/ki-codemode/declarations": [
+				"./packages/codemode/src/declarations.ts"
+			],
+			"@ki/ki-codemode/discovery": [
+				"./packages/codemode/src/discovery.ts"
+			],
+			"@ki/ki-codemode/source": [
+				"./packages/codemode/src/source.ts"
+			],
+			"@ki/ki-codemode/worker": [
+				"./packages/codemode/src/runtime/worker.ts"
+			],
+			"@ki/ki-schema": [
+				"./packages/schema/src/index.ts"
+			],
+			"@ki/ki-schema/formats": [
+				"./packages/schema/src/formats/index.ts"
+			],
+			"@ki/ki-mcp": [
+				"./packages/mcp/src/index.ts"
+			],
+			"@ki/ki-mcp/config-schema": [
+				"./packages/mcp/src/config-schema.ts"
+			],
+			"@ki/ki-ai": [
+				"./packages/ai/src/index.ts"
+			],
+			"@ki/ki-ai/*": [
+				"./packages/ai/src/*.ts",
+				"./packages/ai/src/providers/*.ts"
+			],
+			"@ki/ki-agent-core": [
+				"./packages/agent/src/index.ts"
+			],
+			"@ki/ki-coding-agent": [
+				"./packages/coding-agent/src/index.ts"
+			],
+			"@ki/ki-coding-agent/*": [
+				"./packages/coding-agent/src/*"
+			],
+			"typebox": [
+				"./node_modules/typebox"
+			],
+			"@ki/ki-tui": [
+				"./packages/tui/src/index.ts"
+			],
+			"@ki/ki-tui/*": [
+				"./packages/tui/src/*"
+			]
+		}
+	},
+	"include": [
+		"packages/*/src/**/*"
+	],
+	"exclude": [
+		"**/dist/**"
+	]
+}
